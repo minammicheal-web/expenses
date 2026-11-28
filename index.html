@@ -2573,6 +2573,13 @@ function parseCibAccount(lines){
  const d=r2(st.rows.reduce((a,r)=>a+r.debit,0)),c=r2(st.rows.reduce((a,r)=>a+r.credit,0));
  st.ok=!st.check||(Math.abs(d-st.check.debit)<0.02&&Math.abs(c-st.check.credit)<0.02);st.sumDebit=d;st.sumCredit=c;
  return st}
+/* one PDF can hold several statements one after the other (e.g. a whole year exported at once):
+   each page's header carries its statement date, so consecutive pages with the same date are one statement */
+function splitStatements(lines){const pages=new Map();for(const l of lines){if(!pages.has(l.p))pages.set(l.p,[]);pages.get(l.p).push(l)}
+ const DRE=new RegExp('\\bDate\\s+(\\d{2}'+MONRE+'\\d{2})\\b','i'),keyOf=pl=>{for(const l of pl){const m=l.t.match(/^Statement Date\s+([A-Za-z]{3}-\d{2})\b/)||l.t.match(DRE);if(m)return m[1].toUpperCase()}return null};
+ const out=[];let cur=null,ck=null;
+ for(const pl of pages.values()){const k=keyOf(pl);if(!cur||(k&&k!==ck)){cur=[];out.push(cur);if(k)ck=k}cur.push(...pl)}
+ return out}
 function cardOfNum(n){const l4=String(n||'').slice(-4);if(!l4)return null;return CARDS().find(a=>kwList(a).some(k=>k===n||k.slice(-4)===l4))||null}
 function accOfNumber(n){const l4=n.slice(-4);for(const a of bankAccs())if(kwList(a).some(k=>k===n||k===l4))return a;return null}
 const nameIn=(d,re)=>{const m=d.match(re);return m?m[1].replace(/\s+(?:Living|Liv|Li|L|نفقات).*$/i,'').replace(/\s*Payer.*$/i,'').trim():''};
@@ -2681,8 +2688,10 @@ function planImport(sts){
 let stmPending=null;
 async function readStatements(files,passwords){const out=[],problems=[];
  for(const f of files){
-  try{const buf=new Uint8Array(await f.arrayBuffer());const lines=await pdfLines(buf,passwords[f.name]);const st=parseCibCredit(lines)||parseCibAccount(lines);
-   if(st)out.push(st);else problems.push({f,msg:'This doesn\'t look like a CIB credit card or account statement.'})}
+  try{const buf=new Uint8Array(await f.arrayBuffer());const lines=await pdfLines(buf,passwords[f.name]);
+   const sts=splitStatements(lines).map(p=>parseCibCredit(p)||parseCibAccount(p)).filter(Boolean);
+   if(!sts.length){const st=parseCibCredit(lines)||parseCibAccount(lines);if(st)sts.push(st)}
+   if(sts.length)out.push(...sts);else problems.push({f,msg:'This doesn\'t look like a CIB credit card or account statement.'})}
   catch(e){if(e&&e.name==='PasswordException')problems.push({f,pw:true,msg:passwords[f.name]?'Wrong password.':'This PDF has a password.'});else problems.push({f,msg:'Could not read this PDF ('+(e&&e.message||'error')+').'})}}
  return{out,problems}}
 async function handleStatements(files,passwords){const box=$('stmOut');box.innerHTML='<div class="msg">Reading statements…</div>';

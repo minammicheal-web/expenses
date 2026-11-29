@@ -4531,7 +4531,7 @@ function build(){const L=[],seen=new Set();
  const add=(label,where,go,el,ic,extra)=>{label=clean(label);if(label.length<2)return;const k=go+'|'+N(label);if(seen.has(k))return;seen.add(k);
   L.push({label,where,go,el,pg:where===t_('Page'),ic:ic||'📄',n:N(label+' '+t_(label)),w:N(where+' '+t_(where)+' '+(extra||'')+' '+t_(extra||''))})};
  const navName=v=>{const a=document.querySelector('nav a[href="#'+v+'"]');if(!a||(window.__tabOff&&window.__tabOff(v)))return null;const l=a.querySelector('.mk-tl,.mk-lbl,span:last-child');return TX(l&&TX(l)?l:a)};
- document.querySelectorAll('section[id^="v-"]').forEach(sec=>{const v=sec.id.slice(2);if(v==='add'||v==='plan')return;
+ document.querySelectorAll('section[id^="v-"]').forEach(sec=>{const v=sec.id.slice(2);if(v==='add'||v==='plan'||v==='more')return;
   if(v==='settings'){const st=t_('Settings');add(st,t_('Page'),'settings',null,'⚙️');
    (window.__SECS||[]).forEach(x=>{if(x[0]==='drive'&&window.__hasDrive&&!window.__hasDrive())return;add(t_(x[2]),st,'settings-'+x[0],null,x[1],x[3])});
    sec.querySelectorAll('[data-sec]').forEach(c=>{const S0=(window.__SECS||[]).find(x=>x[0]===c.dataset.sec);const wh=st+' › '+(S0?t_(S0[2]):'');
@@ -4556,11 +4556,11 @@ function hi(label,q){const ws=N(q).split(' ').filter(Boolean);if(!ws.length)retu
 let RES=[];
 function render(){const q=qi.value.trim();$$('srchC').hidden=!q;
  if(!q){RES=IDX.filter(x=>x.pg);mode='live';
-  out.innerHTML=`<p class="shd">${E(t_('Type a word or part of it, then tap a suggestion or press Search.'))}</p><div class="shd">${E(t_('Pages'))}</div><div class="schips">${RES.map((x,i)=>`<button type="button" data-si="${i}">${E(x.ic)} ${E(x.label)}</button>`).join('')}</div>`;return}
+  out.innerHTML=`<p class="shd">${E(t_('Type a word or part of it, then tap a suggestion or press Search.'))}</p><div class="shd">${E(t_('Pages'))}</div><div class="schips">${RES.map((x,i)=>`<button type="button" data-si="${i}">${(String(x.ic).startsWith('<svg')?x.ic:E(x.ic))} ${E(x.label)}</button>`).join('')}</div>`;return}
  RES=find(q);
  if(!RES.length){out.innerHTML=`<p class="shd"><span>${E(t_('No results for'))}</span> “<b>${E(q)}</b>”</p>`;return}
  if(mode==='all'){out.innerHTML=`<p class="shd"><span>${E(t_('Results for'))}</span> “<b>${E(q)}</b>” · ${RES.length}</p><div class="schips">${RES.map((x,i)=>`<button type="button" data-si="${i}">${hi(x.label,q)}<small>${E(x.where)}</small></button>`).join('')}</div>`;return}
- out.innerHTML=`<ul class="sres">${RES.slice(0,8).map((x,i)=>`<li><button type="button" data-si="${i}"><span class="si" aria-hidden="true">${E(x.ic)}</span><span class="st">${hi(x.label,q)}<small>${E(x.where)}</small></span></button></li>`).join('')}</ul>`}
+ out.innerHTML=`<ul class="sres">${RES.slice(0,8).map((x,i)=>`<li><button type="button" data-si="${i}"><span class="si" aria-hidden="true">${(String(x.ic).startsWith('<svg')?x.ic:E(x.ic))}</span><span class="st">${hi(x.label,q)}<small>${E(x.where)}</small></span></button></li>`).join('')}</ul>`}
 const panel=box.querySelector('.sbox'),RM=matchMedia('(prefers-reduced-motion: reduce)');let anim=null,closing=false;
 /* the popup grows out of the search icon: a circle clip opening from the icon's centre, the blurred backdrop fading in */
 function origin(){const b=$$('srchBtn').getBoundingClientRect(),p=panel.getBoundingClientRect();return{x:b.left+b.width/2-p.left,y:b.top+b.height/2-p.top,r:Math.max(b.width,b.height)/2,R:Math.hypot(Math.max(b.left+b.width/2-p.left,p.right-b.left-b.width/2),Math.max(b.top+b.height/2-p.top,p.bottom-b.top-b.height/2))+8}}

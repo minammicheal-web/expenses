@@ -2178,7 +2178,7 @@ function migrate(){tx.forEach(fixPlan);
   if(p.err||p.inst)continue;
   if(p.bal!=null)t.sms.bal=p.bal;
   if(t.acc!==p.acc||t.catSet)continue;
-  if(p.type==='inc'&&t.type==='exp'&&!isCC(t.acc)){t.type='inc';t.amt=p.amt;delete t.ipFee;t.note=p.m||t.note;t.cat=peopleCat('inc',p.m);t.review=false}
+  if(p.type==='inc'&&t.type==='exp'&&!isCC(t.acc)){t.type='inc';t.amt=p.amt;delete t.ipFee;t.note=p.m||t.note;t.cat=SALW.test(norm(t.sms.body))&&S.inc.some(x=>x.id==='salary')?'salary':peopleCat('inc',p.m);t.review=false}
   else if(p.type==='xfer'&&t.type==='exp'){t.type='xfer';t.to=p.to;delete t.cat;t.review=false}}
  tx=tx.filter(t=>!gone.has(t));teldaLoads();
  for(const t of tx){if(t.sms&&t.sms.body&&!t.stmtKey){const p=parseSms(t.sms.body,t.sms.from);if(p.err==='Advert'){gone.add(t);skip.push(t.sms.key)}}}
@@ -4076,6 +4076,7 @@ const CUR='(?:egp|e\\.g\\.p\\.?|l\\.e\\.?|\\ble\\b|جنيه(?:ا|ات)?|جنية
 const NUM='(\\d{1,3}(?:,\\d{3})+(?:\\.\\d+)?|\\d+(?:\\.\\d+)?)';
 const BALW=/(?:balance|\bbal\b|available|\bavl\b|\bavail\b|limit|رصيد|الرصيد|المتاح|متاح|الحد)[^\d]{0,25}$/;
 const REFW=/refund|reversal|reversed|cashback|cash back|استرداد|استرجاع|مرتجع|تم رد/;
+const SALW=/جهة العمل|مرتب|راتب|payroll|salary/i;
 const INW=/credited|received|receive|deposit|added|incoming|inward|transferred to you|إضافة|اضافة|أضيف|اضيف|ايداع|إيداع|وارد|استلام|استلمت|تحويل لك/;
 const OUTW=/purchase|debited|deducted|charged|spent|paid|payment|withdraw|sent|transfer|\bpos\b|خصم|شراء|سحب|تحويل|ارسال|إرسال|دفع|سداد|مشتريات/;
 const PAYW=/payment received|payment of|repayment|received.*payment|سداد|تم سداد|مدفوعات/;
@@ -4110,7 +4111,7 @@ function parseSms(body,from){
  if(/تم رفض|declined|was rejected|لم تتم العملية/i.test(b))return{err:'Declined transaction',ignore:true};
  if(/محتاج كاش|تقدر تحول|بسعر فائدة مخفض|عرض خاص|special offer|apply now|قدم الآن|استمتع ب/i.test(b)&&!/charged|تم خصم|debited|تم سحب|تم سداد/i.test(b))return{err:'Advert',ignore:true};
  const isOtp=OTPBUY.test(b);
- const inbound=/(?:إلى|الى)\s*حساب(?:ك|كم)/.test(b)&&!/من\s*حساب(?:ك|كم)/.test(b);
+ const inbound=(/(?:إلى|الى)\s*حساب(?:ك|كم)/.test(b)||(/(?:على|علي)\s*حساب(?:ك|كم)/.test(b)&&/تحويل|ايداع|إيداع|اضافة|إضافة|وارد/.test(b)&&!/خصم|سحب|شراء|مشتريات|سداد|معاملة/.test(b)))&&!/من\s*حساب(?:ك|كم)/.test(b);
  const balM=b.match(/الرصيد المتاح\s*(?:egp\s*)?([\d,]+\.\d+)|available balance(?: is)?\s*(?:egp\s*)?([\d,]+\.\d+)|\bbalance\s*:\s*(?:egp\s*)?([\d,]+(?:\.\d+)?)/);
  let acc=null,ip=false;
  for(const a of SMS_ACC)if(kwList(a).some(k=>hasKw(b,k))){acc=a;break}
@@ -4132,7 +4133,7 @@ function parseSms(body,from){
  else if(inbound||REFW.test(b)||(inI>=0&&(outI<0||inI<=outI)))type='inc';
  else type=ATMW.test(b)?'xfer':'exp';
  let to=type==='xfer'?'cash':null,mer2=mer;
- if(inbound){const nm=body.match(/من\s+(.+?)\s+برقم/);if(nm)mer2=nm[1].trim()}
+ if(inbound){const nm=body.match(/من\s+(.+?)\s+برقم/)||body.match(/حساب(?:ك|كم)\s+(?:لدينا\s+)?من\s+([^\n.،,]+)/);if(nm)mer2=nm[1].trim()}
  if(!isOtp&&type==='exp'){const hay=(mer+' '+b).toLowerCase(),w=bankAccs().find(a=>a!==acc&&kindOf(a)==='wallet'&&S.acc[a].bank!=='instapay'&&((bankOf(S.acc[a].bank)||[])[4]||[]).some(k=>k.length>=4&&new RegExp('(^|[^a-z])'+reEsc(k)+'([^a-z]|$)').test(hay)));if(w){type='xfer';to=w}}
  if(kindOf(acc)==='od'&&type==='exp'&&/transfer to\s+another account/i.test(b)){const d=bankAccs().find(a=>a!==acc&&kindOf(a)==='debit'&&S.acc[a].bank===S.acc[acc].bank);if(d){type='xfer';to=d}}
  return{type:isOtp?'exp':type,acc,amt,to,bal:balM&&!isCC(acc)?numv(balM[1]||balM[2]||balM[3]):null,m:isOtp?(b.match(/من\s+(.+?)\s+لبطاقة/)||[])[1]||mer:mer2,ip,otp2:isOtp,ipn:!isOtp&&!inbound&&IPRE.test(b)&&(type==='exp'||type==='xfer')&&!isCC(acc)}}
@@ -4191,7 +4192,7 @@ function ingest0(list){const r={added:0,merged:0,known:0,failed:0};
   if(p.err){fails=fails.filter(f=>f.key!==key);fails.unshift({key,from:msg.from||'',body:msg.body,ts:msg.ts,err:p.err});fails=fails.slice(0,20);r.failed++;continue}
   const t={id:uid(),type:p.type,acc:p.acc,amt:p.amt,date:iso(new Date(msg.ts)),note:p.m||'',created:msg.ts,sms:{key,from:msg.from||'',body:msg.body,ts:msg.ts,m:p.m,ip:p.ip}};if(appBank(msg.from)){t.sms.app=1;t.sms.bank=appBank(msg.from)}
   if(p.type==='exp'||p.type==='inc'){const c=p.m&&(S.merch[p.type+':'+mkey(p.m)]||S.merch[p.type+':~'+simKey(p.m)]);
-   if(c&&S[p.type].some(x=>x.id===c))t.cat=c;else if(p.type==='inc'&&isCC(p.acc))t.cat='refund';else if(!isCC(p.acc)&&IPRE.test(norm(msg.body)))t.cat=peopleCat(p.type,p.m);else{t.cat=null;t.review=true}}
+   if(c&&S[p.type].some(x=>x.id===c))t.cat=c;else if(p.type==='inc'&&!isCC(p.acc)&&SALW.test(norm(msg.body))&&S.inc.some(x=>x.id==='salary'))t.cat='salary';else if(p.type==='inc'&&isCC(p.acc))t.cat='refund';else if(!isCC(p.acc)&&IPRE.test(norm(msg.body)))t.cat=peopleCat(p.type,p.m);else{t.cat=null;t.review=true}}
   if(p.type==='xfer')t.to=p.to||'cash';if(p.bal!=null)t.sms.bal=p.bal;
   if(t.type==='xfer'&&kindOf(t.to)==='cash'){const f=atmFeeOf(t.acc),inFee=f>0&&!atmOtherOf(t.acc)&&t.amt>f;
    if(inFee){t.atmFee=f;t.toAmt=r2(t.amt-f)}
@@ -4431,7 +4432,7 @@ async function aiAsk1({prompt,image,search,json,force,maxTokens=1500}){const pv=
  return (j.content||[]).filter(c=>c.type==='text').map(c=>c.text).join('\n').trim()}
 aiKeysUI();
 
-window.__app={vLocal:x=>vLocal(x),vApply:o=>vApply(o),i18nKey:s=>i18nKey(s).k,trS:s=>trS(s),AR,i18nRefresh:()=>i18nRefresh(),get tx(){return tx},get S(){return S},get fails(){return fails},save:()=>save(),openEdit:id=>openEdit(id),monthStats,reportHTML,repData,loanCalc,loanState,debtLeft,lnSummary,goalPlan,netWorth,zakatInfo,certInfo,ingest,widgetData,planNotes,calcMath,estMin};
+window.__app={parseSms:(b,f)=>parseSms(b,f),vLocal:x=>vLocal(x),vApply:o=>vApply(o),i18nKey:s=>i18nKey(s).k,trS:s=>trS(s),AR,i18nRefresh:()=>i18nRefresh(),get tx(){return tx},get S(){return S},get fails(){return fails},save:()=>save(),openEdit:id=>openEdit(id),monthStats,reportHTML,repData,loanCalc,loanState,debtLeft,lnSummary,goalPlan,netWorth,zakatInfo,certInfo,ingest,widgetData,planNotes,calcMath,estMin};
 load();i18nRefresh();i18nStart();applyTheme();applyTabs();route();if(firstRun&&!tx.length&&!S.setupV)setupOpen();pushReminder();pushSmsConfig();pushNotifConfig();pollSms();runRecurring();pushExtras();
 if(HAS_SMS&&S.sms.on&&!S.sms.scanned&&Android.smsPermission()==='granted')scanSms(3650);
 if(!window.Android)$('status').textContent='Saved in this browser';

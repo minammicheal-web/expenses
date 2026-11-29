@@ -80,6 +80,7 @@ public class MainActivity extends Activity {
         web.addJavascriptInterface(new Bridge(), "Android");
         web.addJavascriptInterface(new M3Update(this, web, "expenses"), "M3U");
         web.addJavascriptInterface(new M3Feedback(this, web), "M3");
+        web.addJavascriptInterface(new MKNative(this, web), "MKN");
         voice = new Voice(this, web);
         web.addJavascriptInterface(voice, "Voice");
 

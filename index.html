@@ -147,10 +147,18 @@ nav a[hidden]:not(#mk-z):not(#mk-z):not(#mk-z){display:none!important}
 .fab:active{transform:scale(.96)}
 #setup{position:fixed;inset:0;z-index:60;background:var(--bg);overflow:auto;padding:calc(24px + env(safe-area-inset-top)) 18px calc(30px + env(safe-area-inset-bottom));animation:wIn .3s ease}#setupBox{max-width:560px;margin:0 auto}#setupBox h1{font:800 30px/1.15 system-ui,sans-serif;margin:8px 0 10px}#setupBox h2{font-size:22px;margin:6px 0 8px}.wico{font-size:52px}.wdots{display:flex;gap:6px;margin-bottom:18px}.wdots i{flex:1;height:5px;border-radius:9px;background:var(--line)}.wdots i.on{background:var(--acc)}.wdots i.done{background:color-mix(in srgb,var(--acc) 45%,var(--line))}.wchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.wchips .chip.on,#dlgB .chip.on{background:var(--acc);color:var(--on);border-color:var(--acc)}body.insetup{overflow:hidden}@keyframes wIn{from{opacity:0;transform:translateY(12px)}}
 .acbox{border:1px solid var(--line);border-radius:16px;padding:12px 12px 6px;margin-bottom:12px;border-left:4px solid var(--c,var(--acc))}.acth{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:10px}.acth .dot{width:10px;height:10px;border-radius:50%;background:var(--c);align-self:center}.acth small{color:var(--mute)}.acbox>.ib{margin:0 0 8px}.acbox>.wmore{width:100%;min-height:46px;border-radius:999px;font-size:14px;margin:2px 0 8px;white-space:normal;line-height:1.25}
-li.tx.sel{background:var(--soft);border-radius:14px}li.tx.sel .dot{background:var(--acc)!important;box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 25%,transparent)}
+li.tx{transition:background-color .16s ease}li.tx.sel{background:var(--soft);border-radius:14px}
+li.tx .cic{position:relative}li.tx .cic>*{transition:opacity .1s ease .1s}
+li.tx .cic::after{content:"";position:absolute;inset:0;margin:auto;width:20px;height:20px;background:var(--on,#fff);opacity:0;transition:opacity .1s ease;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/contain no-repeat}
+li.tx.sel .cic{background:var(--acc)!important}li.tx.sel .cic>*{opacity:0}li.tx.sel .cic::after{opacity:1;transition-delay:.12s}
 body.selmode .fab{opacity:0;pointer-events:none}
-#selBar{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translate(-50%,calc(100% + 60px));visibility:hidden;z-index:6;display:flex;gap:6px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 6px 6px 16px;box-shadow:0 12px 28px rgba(10,26,51,.28),0 3px 8px rgba(10,26,51,.14);transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s .28s;max-width:calc(100vw - 24px)}
-#selBar.show{transform:translate(-50%,0);visibility:visible;transition:transform .28s cubic-bezier(.2,.8,.2,1)}#selBar b{white-space:nowrap;margin-right:4px}#selBar .ib{white-space:nowrap}
+body.selmode .mk-dock:not(#mk-z):not(#mk-z){transform:translate(calc((50vw - 12px - 50%) * var(--mk-c,1) * var(--mk-dir,1)),140%)!important;opacity:0!important;pointer-events:none!important}
+#selBar{position:fixed;inset-inline:12px;bottom:calc(14px + env(safe-area-inset-bottom));height:66px;transform:translateY(140%);opacity:0;visibility:hidden;z-index:10;display:flex;gap:2px;align-items:center;background:var(--mk-dock-bg,color-mix(in srgb,var(--card) 82%,transparent));-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid var(--line);border-radius:999px;padding:0 10px;box-shadow:0 12px 28px rgba(10,26,51,.24),0 3px 8px rgba(10,26,51,.14);transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .2s ease,visibility 0s .3s}
+#selBar.show{transform:none;opacity:1;visibility:visible;transition:transform .32s cubic-bezier(.2,.8,.2,1) .04s,opacity .2s ease .04s}
+#selBar b{white-space:nowrap;margin:0 auto 0 4px;font-size:17px;font-variant-numeric:tabular-nums}
+#selBar .sb{flex:none;width:44px;height:44px;min-width:0;padding:0;border-radius:50%;display:grid;place-items:center;background:transparent;color:var(--text,var(--ink));border:0;cursor:pointer;position:relative;overflow:hidden}
+#selBar .sb svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#selBar .sb:disabled{opacity:.35}#selBar .sb.del{color:var(--danger)}#selBar .sb:active:not(:disabled){background:var(--tint)}
 /* an icon-only pill (like ⓘ) is a round button, as everywhere else */
 .ib#subInfo{width:40px;height:40px;min-width:40px;min-height:40px;padding:0;border-radius:50%;display:inline-grid;place-items:center;font-size:18px}
 .toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--toast-bg);color:var(--toast-fg);padding:10px 12px 10px 16px;border-radius:12px;display:none;align-items:center;gap:12px;z-index:60;max-width:92vw;font-size:14px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
@@ -2128,7 +2136,7 @@ const go=()=>scan(document.body);if(document.body)go();document.addEventListener
 <div id="invV" hidden><div class="ivh"><b id="invVT"></b><button id="invVX">Close</button></div><div class="ivb" id="invVB"></div></div>
 <div id="dlg" hidden><div class="card" role="dialog"><h2 id="dlgT"></h2><div id="dlgB" class="note" style="font-size:15px;color:var(--ink);margin-bottom:14px"></div><div id="dlgBtns" style="display:grid;gap:8px"></div></div></div>
 <div id="setup" hidden role="dialog" aria-label="Set up"><div id="setupBox"></div></div>
-<div id="selBar" role="toolbar" aria-label="Selected entries"><b id="selN">0 selected</b><button class="ib" id="selAll">All</button><button class="ib" id="selCat">Category</button><button class="ib" id="selDel" style="color:var(--danger)">Delete</button><button class="ib" id="selX" aria-label="Stop selecting">✕</button></div>
+<div id="selBar" role="toolbar" aria-label="Selected entries"><button class="sb" id="selX" aria-label="Stop selecting"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><b id="selN">0</b><button class="sb" id="selAll" aria-label="Select all"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12.5l4 4 7-8"/><path d="M11 16.5l1 1 9-10"/></svg></button><button class="sb" id="selCat" aria-label="Category"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8Z"/><circle cx="7.5" cy="8.5" r="1"/></svg></button><button class="sb" id="selEdit" aria-label="Edit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button><button class="sb del" id="selDel" aria-label="Delete"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button></div>
 <div class="toast" id="toast"><span id="toastT"></span><button id="toastB">Undo</button></div>
 
 <script>
@@ -2827,8 +2835,9 @@ let tt;function toast(t,u){$('toastT').textContent=t;$('toastB').hidden=!u;$('to
 
 /* ---------- long-press an entry to select several (change category or delete together) ---------- */
 const SEL=new Set();let selOn=false,lpT=null,lpX=0,lpY=0,lpEat=false;
-function selPaint(){document.querySelectorAll('li.tx[data-tx]').forEach(li=>{const on=SEL.has(li.dataset.tx);if(li.classList.contains('sel')!==on)li.classList.toggle('sel',on)});
- $('selN').textContent=`${SEL.size} selected`;$('selCat').disabled=![...SEL].some(id=>{const t=tx.find(x=>x.id===id);return t&&(t.type==='exp'||t.type==='inc')})}
+function selFlip(li){const d=li.querySelector('.cic');if(d&&d.animate)d.animate([{transform:'perspective(240px) rotateY(0)'},{transform:'perspective(240px) rotateY(90deg)',offset:.45},{transform:'perspective(240px) rotateY(0)'}],{duration:280,easing:'cubic-bezier(.3,.7,.3,1)'})}
+function selPaint(){document.querySelectorAll('li.tx[data-tx]').forEach(li=>{const on=SEL.has(li.dataset.tx);if(li.classList.contains('sel')!==on){li.classList.toggle('sel',on);selFlip(li)}});
+ $('selN').textContent=String(SEL.size);$('selEdit').disabled=SEL.size!==1;$('selCat').disabled=![...SEL].some(id=>{const t=tx.find(x=>x.id===id);return t&&(t.type==='exp'||t.type==='inc')})}
 function selStart(id){if(!selOn){selOn=true;document.body.classList.add('selmode');$('selBar').classList.add('show')}SEL.add(id);selPaint()}
 function selEnd(){if(!selOn)return;selOn=false;SEL.clear();document.body.classList.remove('selmode');$('selBar').classList.remove('show');selPaint()}
 const lpCancel=()=>{clearTimeout(lpT);lpT=null};
@@ -2846,6 +2855,7 @@ document.addEventListener('click',e=>{const li=e.target.closest('li.tx[data-tx]'
 window.addEventListener('hashchange',selEnd);
 if(window.MK){const ob=MK.back;MK.back=function(){if(selOn){selEnd();return true}return ob?ob.apply(this,arguments):false}}
 $('selX').addEventListener('click',selEnd);
+$('selEdit').addEventListener('click',()=>{if(SEL.size!==1)return;const id=[...SEL][0];selEnd();openEdit(id)});
 $('selAll').addEventListener('click',()=>{document.querySelectorAll('li.tx[data-tx]').forEach(li=>{if(li.offsetParent)SEL.add(li.dataset.tx)});selPaint()});
 $('selDel').addEventListener('click',async()=>{const n=SEL.size;if(!n)return;
  const v=await ask(`Delete ${n} entr${n===1?'y':'ies'}?`,'<p class="note">You can undo right after.</p>',[{label:'Delete',value:1},{label:'Cancel',value:0,ghost:true}]);if(!v)return;

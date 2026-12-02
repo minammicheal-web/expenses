@@ -1631,6 +1631,8 @@ window.MUPD={check:check};
 .cbx-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.cbx-h h2{margin:2px 0 0}.cbx-h small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
 .cbx-ics{display:flex;gap:8px;flex:none}.cbx-ic{flex:none;width:44px;height:44px;border-radius:50%;border:0;display:grid;place-items:center;background:var(--soft);color:var(--accent);cursor:pointer}.cbx-ic.del{color:var(--danger,#dc2626)}.cbx-ic:active{transform:scale(.92)}.cbx-ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .cbx-note{white-space:pre-wrap;padding:8px 0;font-size:14px}
+.cbx-srow{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;border:0;background:transparent;color:inherit;text-align:start;padding:11px 4px;border-top:1px solid var(--line);font:inherit;cursor:pointer}.cbx-srow.ro{cursor:default}
+.cbx-srow span:first-child{display:flex;flex-direction:column;min-width:0}.cbx-srow b{font-weight:600;overflow-wrap:anywhere}.cbx-srow small{color:var(--mute);font-size:12.5px}.cbx-sa{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}.cbx-sa.exp{color:var(--danger)}.cbx-sa.inc{color:var(--ok,#15803d)}
 .cbx-sum{display:flex;align-items:center;gap:10px;margin:12px 0 4px}.cbx-amt{font-size:30px;font-weight:800}.cbx-amt.exp{color:var(--out)}.cbx-amt.inc{color:var(--in)}
 </style>
 <!-- mki:start · flat line icons instead of emoji (Lucide, 1.6px stroke). Same block in every app. -->
@@ -1981,6 +1983,7 @@ const go=()=>scan(document.body);if(document.body)go();document.addEventListener
   <h2>Bank statements (PDF)</h2>
   <p class="note" style="margin-top:-6px">Choose your CIB credit card statements. The app adds the transactions it doesn't have yet, matches the ones it already found in your SMS, registers your active installments, and takes your card position (amount due, due date, balance, limit) from the newest statement. Nothing changes until you tap Import.</p>
   <div class="upbox"><span class="btn" style="display:flex;align-items:center;justify-content:center" aria-hidden="true">Choose statement PDFs</span><input type="file" id="stmFile" accept="application/pdf,.pdf" multiple aria-label="Choose statement PDF files"></div>
+  <button type="button" class="btn ghost" id="stmView" style="margin-top:10px;width:100%">View imported statements</button>
   <div id="stmOut"></div>
  </div>
  <div class="card" id="psSaved" data-sec="pay">
@@ -4862,6 +4865,36 @@ function viewTx(id){const t=tx.find(x=>x.id===id);if(!t)return;
   c.querySelector('[data-cbx=no]').onclick=()=>shClose();
   c.querySelector('[data-cbx=yes]').onclick=()=>shClose(()=>{const x=tx.find(y=>y.id===t.id);if(!x)return;tx=tx.filter(y=>y.id!==t.id);if(x.sms&&x.sms.key)skip.push(x.sms.key);save();undo=x;toast('Entry deleted',true);route()})}}
 window.__cbx.view=viewTx;
+/* ===== view-only list of the statements that were imported (the PDFs themselves are not kept, so this is rebuilt from the saved entries) ===== */
+function stmGroups(){const G=new Map(),add=(k,o,t)=>{let g=G.get(k);if(!g){g={k,...o,rows:[]};G.set(k,g)}g.rows.push(t)};
+ for(const t of tx){const cc=t.type==='pay'?payCard(t):t.acc,b=t.bill||t.ccStm;
+  if(isCC(cc)&&b)add('c|'+cc+'|'+b,{kind:'card',acc:cc,date:b},t);
+  if(t.stmtKey&&!isCC(t.acc)&&t.date)add('b|'+t.acc+'|'+t.date.slice(0,7),{kind:'bank',acc:t.acc,date:t.date.slice(0,7)+'-01'},t)}
+ for(const g of G.values()){g.rows.sort((a,b)=>b.date.localeCompare(a.date)||(b.created||0)-(a.created||0));
+  const a=g.acc;let out=0,inn=0;for(const t of g.rows){if(t.type==='exp'||(t.type==='pay'&&g.kind==='bank'))out+=t.amt;else if(t.type==='inc')inn+=t.amt;else if(t.type==='xfer'){if(t.acc===a)out+=t.amt;if(t.to===a)inn+=t.toAmt||t.amt}else if(t.type==='pay'&&g.kind==='card')inn+=t.amt}
+  g.out=r2(out);g.inn=r2(inn)}
+ return [...G.values()]}
+const stmTitle=g=>g.kind==='card'?L('Bill of ','فاتورة ')+TR(fmt(g.date)):TR(MONTHS?monthLbl(g.date.slice(0,7)):g.date.slice(0,7));
+function stmList(c){const G=stmGroups().sort((a,b)=>b.date.localeCompare(a.date)),by=new Map();
+ for(const g of G){const k=g.kind+'|'+g.acc;if(!by.has(k))by.set(k,[]);by.get(k).push(g)}
+ const secs=[...by.entries()].sort((a,b)=>(a[0].startsWith('card')?0:1)-(b[0].startsWith('card')?0:1)).map(([k,list])=>{
+  const first=list[0];return `<p class="lbl" style="margin:16px 0 4px">${esc(TR(accName(first.acc)))} · ${first.kind==='card'?L('card statements','كشوف الكارت'):L('account statements','كشوف الحساب')}</p>`+
+  list.map(g=>`<button type="button" class="cbx-srow" data-cbx="stmopen" data-k="${esc(g.k)}"><span><b>${esc(stmTitle(g))}</b><small>${g.rows.length} ${L('entries','عملية')}</small></span><span class="cbx-sa">${g.kind==='card'?M(g.out):'−'+M(g.out)}</span></button>`).join('')}).join('');
+ c.innerHTML=`<h2>${L('Imported statements','الكشوف المستوردة')}</h2><p class="note" style="margin-top:2px">${L('View only. Rebuilt from the entries saved when you imported each statement; the PDF files themselves are not kept.','للعرض فقط. متجمّعة من العمليات اللي اتحفظت وقت الاستيراد، وملفات الـ PDF نفسها مش محفوظة.')}</p>${secs||`<p class="note">${L('No statements imported yet.','لسه مفيش كشوف مستوردة.')}</p>`}`;c.scrollTop=0}
+function stmOpen(c,key){const g=stmGroups().find(x=>x.k===key);if(!g)return stmList(c);
+ const A=S.acc[g.acc]||{},B=g.kind==='card'&&(A.ccBase||(g.acc==='credit'?S.ccBase:null)),kv=[];
+ if(B&&B.stmt===g.date){kv.push([L('Closing balance','الرصيد الختامي'),M(B.closing)],[L('Amount due','المستحق'),M(B.due)],[L('Minimum payment','الحد الأدنى'),M(B.min)],[L('Due date','تاريخ الاستحقاق'),TR(fmt(B.dueDate))],[L('Credit limit','حد الائتمان'),M(B.limit)])}
+ else if(g.kind==='card')kv.push([L('Spent on this bill','مصروفات الفاتورة'),M(g.out)],[L('Payments and refunds','سداد واسترداد'),M(g.inn)]);
+ else kv.push([L('Money out','خارج'),M(g.out)],[L('Money in','داخل'),M(g.inn)]);
+ kv.push([L('Entries','العمليات'),String(g.rows.length)]);
+ c.innerHTML=`<div class="cbx-h"><div><h2>${esc(stmTitle(g))}</h2><small>${esc(TR(accName(g.acc)))}</small></div><div class="cbx-ics"><button type="button" class="cbx-ic" data-cbx="stmback" aria-label="${L('Back','رجوع')}">${'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>'}</button></div></div>
+ <ul class="cbx-kv">${kv.map(([k,v])=>`<li><span>${k}</span><b>${v}</b></li>`).join('')}</ul>
+ <p class="lbl" style="margin:14px 0 2px">${L('Entries','العمليات')}</p>`+g.rows.map(t=>{const neg=t.type==='exp'||(t.type==='pay'&&g.kind==='bank')||(t.type==='xfer'&&t.acc===g.acc),pos=t.type==='inc'||(t.type==='pay'&&g.kind==='card')||(t.type==='xfer'&&t.to===g.acc);
+  return `<div class="cbx-srow ro"><span><b>${esc(TR(title(t)))}</b><small>${esc(TR(fmtS(t.date)))}</small></span><span class="cbx-sa ${neg&&!pos?'exp':pos&&!neg?'inc':''}">${neg&&!pos?'−':''}${M(t.amt)}</span></div>`}).join('');c.scrollTop=0}
+function stmView(){const c=sheet('');c.style.maxHeight='calc(100vh - 60px)';c.style.overflowY='auto';stmList(c);
+ c.onclick=e=>{const b=e.target.closest('[data-cbx]');if(!b)return;const k=b.dataset.cbx;if(k==='stmopen')stmOpen(c,b.dataset.k);else if(k==='stmback')stmList(c)}}
+document.addEventListener('click',e=>{if(e.target.closest('#stmView'))stmView()});
+const stmBtn=document.getElementById('stmView');if(stmBtn)stmBtn.textContent=L('View imported statements','شوف الكشوف المستوردة');
 function psOpen(id){const t=tx.find(x=>x.id===id);if(!t)return;const p=t.ps||{},ym=t.payKey.slice(4),im=psImg(t);
  const ded=p.ded||[],dt=r2(ded.reduce((s,x)=>s+x.a,0));
  const kv=[[L('Paid on','اتقبض يوم'),TR(fmtS(t.date))],[L('Account','الحساب'),esc(TR(accName(t.acc)))]];

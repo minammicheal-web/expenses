@@ -155,10 +155,10 @@ body.selmode .fab{opacity:0;pointer-events:none}
 body.selmode .mk-dock:not(#mk-z):not(#mk-z){transform:translate(calc((50vw - 12px - 50%) * var(--mk-c,1) * var(--mk-dir,1)),140%)!important;opacity:0!important;pointer-events:none!important}
 #selBar{position:fixed;inset-inline:12px;bottom:calc(14px + env(safe-area-inset-bottom));height:66px;transform:translateY(140%);opacity:0;visibility:hidden;z-index:10;display:flex;gap:2px;align-items:center;background:var(--mk-dock-bg,color-mix(in srgb,var(--card) 82%,transparent));-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid var(--line);border-radius:999px;padding:0 10px;box-shadow:0 12px 28px rgba(10,26,51,.24),0 3px 8px rgba(10,26,51,.14);transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .2s ease,visibility 0s .3s}
 #selBar.show{transform:none;opacity:1;visibility:visible;transition:transform .32s cubic-bezier(.2,.8,.2,1) .04s,opacity .2s ease .04s}
-#selBar b{white-space:nowrap;margin:0 auto 0 4px;font-size:17px;font-variant-numeric:tabular-nums}
+#selBar b{white-space:nowrap;margin:0 8px 0 4px;font-size:17px;font-variant-numeric:tabular-nums}
 #selBar .sb{flex:none;width:44px;height:44px;min-width:0;padding:0;border-radius:50%;display:grid;place-items:center;background:transparent;color:var(--text,var(--ink));border:0;cursor:pointer;position:relative;overflow:hidden}
 #selBar .sb svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#selBar .sb:disabled{opacity:.35}#selBar .sb.del{color:var(--danger)}#selBar .sb:active:not(:disabled){background:var(--tint)}
+#selBar .ib{min-height:34px;padding:0 12px;font-size:13px}#selBar .sb:disabled{opacity:.35}#selBar .sb.del{color:var(--danger)}#selBar .sb:active:not(:disabled){background:var(--tint)}
 /* an icon-only pill (like ⓘ) is a round button, as everywhere else */
 .ib#subInfo{width:40px;height:40px;min-width:40px;min-height:40px;padding:0;border-radius:50%;display:inline-grid;place-items:center;font-size:18px}
 .toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--toast-bg);color:var(--toast-fg);padding:10px 12px 10px 16px;border-radius:12px;display:none;align-items:center;gap:12px;z-index:60;max-width:92vw;font-size:14px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
@@ -2136,7 +2136,7 @@ const go=()=>scan(document.body);if(document.body)go();document.addEventListener
 <div id="invV" hidden><div class="ivh"><b id="invVT"></b><button id="invVX">Close</button></div><div class="ivb" id="invVB"></div></div>
 <div id="dlg" hidden><div class="card" role="dialog"><h2 id="dlgT"></h2><div id="dlgB" class="note" style="font-size:15px;color:var(--ink);margin-bottom:14px"></div><div id="dlgBtns" style="display:grid;gap:8px"></div></div></div>
 <div id="setup" hidden role="dialog" aria-label="Set up"><div id="setupBox"></div></div>
-<div id="selBar" role="toolbar" aria-label="Selected entries"><button class="sb" id="selX" aria-label="Stop selecting"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><b id="selN">0</b><button class="sb" id="selAll" aria-label="Select all"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12.5l4 4 7-8"/><path d="M11 16.5l1 1 9-10"/></svg></button><button class="sb" id="selCat" aria-label="Category"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8Z"/><circle cx="7.5" cy="8.5" r="1"/></svg></button><button class="sb" id="selEdit" aria-label="Edit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button><button class="sb del" id="selDel" aria-label="Delete"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button></div>
+<div id="selBar" role="toolbar" aria-label="Selected entries"><button class="sb" id="selX" aria-label="Stop selecting"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><b id="selN">0</b><button class="ib" id="selAll">Select all</button><span style="flex:1"></span><button class="sb" id="selCat" aria-label="Category"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8Z"/><circle cx="7.5" cy="8.5" r="1"/></svg></button><button class="sb" id="selEdit" aria-label="Edit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button><button class="sb del" id="selDel" aria-label="Delete"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button></div>
 <div class="toast" id="toast"><span id="toastT"></span><button id="toastB">Undo</button></div>
 
 <script>
@@ -2837,7 +2837,7 @@ let tt;function toast(t,u){$('toastT').textContent=t;$('toastB').hidden=!u;$('to
 const SEL=new Set();let selOn=false,lpT=null,lpX=0,lpY=0,lpEat=false;
 function selFlip(li){const d=li.querySelector('.cic');if(d&&d.animate)d.animate([{transform:'perspective(240px) rotateY(0)'},{transform:'perspective(240px) rotateY(90deg)',offset:.45},{transform:'perspective(240px) rotateY(0)'}],{duration:280,easing:'cubic-bezier(.3,.7,.3,1)'})}
 function selPaint(){document.querySelectorAll('li.tx[data-tx]').forEach(li=>{const on=SEL.has(li.dataset.tx);if(li.classList.contains('sel')!==on){li.classList.toggle('sel',on);selFlip(li)}});
- $('selN').textContent=String(SEL.size);$('selEdit').disabled=SEL.size!==1;$('selCat').disabled=![...SEL].some(id=>{const t=tx.find(x=>x.id===id);return t&&(t.type==='exp'||t.type==='inc')})}
+ $('selN').textContent=String(SEL.size);{const rs=[...document.querySelectorAll('li.tx[data-tx]')].filter(li=>li.offsetParent),all=rs.length&&rs.every(li=>SEL.has(li.dataset.tx));$('selAll').textContent=all?'Deselect all':'Select all'}$('selEdit').disabled=SEL.size!==1;$('selCat').disabled=![...SEL].some(id=>{const t=tx.find(x=>x.id===id);return t&&(t.type==='exp'||t.type==='inc')})}
 function selStart(id){if(!selOn){selOn=true;document.body.classList.add('selmode');$('selBar').classList.add('show')}SEL.add(id);selPaint()}
 function selEnd(){if(!selOn)return;selOn=false;SEL.clear();document.body.classList.remove('selmode');$('selBar').classList.remove('show');selPaint()}
 const lpCancel=()=>{clearTimeout(lpT);lpT=null};
@@ -2856,7 +2856,7 @@ window.addEventListener('hashchange',selEnd);
 if(window.MK){const ob=MK.back;MK.back=function(){if(selOn){selEnd();return true}return ob?ob.apply(this,arguments):false}}
 $('selX').addEventListener('click',selEnd);
 $('selEdit').addEventListener('click',()=>{if(SEL.size!==1)return;const id=[...SEL][0];selEnd();openEdit(id)});
-$('selAll').addEventListener('click',()=>{document.querySelectorAll('li.tx[data-tx]').forEach(li=>{if(li.offsetParent)SEL.add(li.dataset.tx)});selPaint()});
+$('selAll').addEventListener('click',()=>{const rows=[...document.querySelectorAll('li.tx[data-tx]')].filter(li=>li.offsetParent);if(rows.length&&rows.every(li=>SEL.has(li.dataset.tx))){rows.forEach(li=>SEL.delete(li.dataset.tx));if(!SEL.size){selEnd();return}}else rows.forEach(li=>SEL.add(li.dataset.tx));selPaint()});
 $('selDel').addEventListener('click',async()=>{const n=SEL.size;if(!n)return;
  const v=await ask(`Delete ${n} entr${n===1?'y':'ies'}?`,'<p class="note">You can undo right after.</p>',[{label:'Delete',value:1},{label:'Cancel',value:0,ghost:true}]);if(!v)return;
  const gone=tx.filter(t=>SEL.has(t.id));tx=tx.filter(t=>!SEL.has(t.id));gone.forEach(t=>{if(t.sms)skip.push(t.sms.key)});selEnd();save();undo=gone;toast(`${gone.length} deleted`,true)});

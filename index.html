@@ -4419,7 +4419,10 @@ function ingest0(list){const r={added:0,merged:0,known:0,failed:0};
    if(mt){if(t.type==='xfer'){if((mt.toAmt??mt.amt)>=t.amt-0.004)delete mt.toAmt;mt.amt=t.amt;mt.sms=t.sms}
     else{mt.toAmt=t.amt;const{bal:wb,...rest}=t.sms;mt.sms={...rest,...(wb!=null?{wb:{bal:wb,acc:w}}:{})}}skip.push(key);r.merged++;continue}}
   if(p.type==='pay'){if(isCC(p.acc)&&CARDS().length>1)t.to=p.acc;t.acc=defAcc();t.sms.guess=true}
-  if(p.ipn){t.ipFee=ipFee(p.amt);t.amt=r2(p.amt+t.ipFee)}
+  if(p.ipn){
+   /* a Telda app notification already shows the total taken (amount + InstaPay fee), so the fee is not added again; otherwise it never pairs with the bank SMS of the same transfer */
+   if(t.sms&&t.sms.app&&(S.acc[t.acc]||{}).bank==='telda'&&p.amt>ipFee(p.amt)){const f=ipFee(r2(p.amt-ipFee(p.amt)));t.ipFee=f;t.amt=p.amt}
+   else{t.ipFee=ipFee(p.amt);t.amt=r2(p.amt+t.ipFee)}}
   if(p.otp2){t.sms.otp2=true;t.note=(t.note||'Online purchase')+' (from the one-time password message)'}
   if(t.type==='exp'&&isCC(t.acc)&&/international limit/i.test(msg.body)&&!subMatch(norm(msg.body)+' '+(p.m||'').toLowerCase())){t.fxFee=FX(t.amt);t.amt=r2(t.amt+t.fxFee)}
   if(t.type==='exp'){const sb=subMatch(norm(msg.body)+' '+(p.m||'').toLowerCase());if(sb){t.sub=sb.id;t.cat='subs';t.review=false;if(!p.m)t.note=sb.n;if(p.est)t.note=sb.n+' (amount in foreign currency — estimated)';if(sb.fx){t.fxFee=FX(t.amt);t.amt=r2(t.amt+t.fxFee)}}}

@@ -37,12 +37,26 @@ public class SmsReceiver extends BroadcastReceiver {
         boolean any = false;
         for (Map.Entry<String, StringBuilder> e : bodies.entrySet()) {
             String body = e.getValue().toString();
+            if (isOtp(body)) continue;
             if (!matches(c, e.getKey(), body)) continue;
             add(c, e.getKey(), body, ts);
             any = true;
         }
         if (any) ReminderWorker.notify(c, 2, "bank-sms", "Bank messages", "Bank SMS recorded",
                 "Open CheckBook to see it and pick a category.");
+    }
+
+    /** A message that only carries a one-time password for a purchase is not a payment; the page ignores these too.
+     *  A message that says the money WAS taken is kept (same rule as isOtpMsg in the page). */
+    static boolean isOtp(String body) {
+        if (body == null) return false;
+        String b = norm(body);
+        boolean otp = b.contains("\u0627\u0644\u0631\u0642\u0645 \u0627\u0644\u0633\u0631\u064a \u0627\u0644\u0645\u062a\u063a\u064a\u0631")
+            || b.matches("(?s).*\u0643\u0644\u0645\u0629 (\u0627\u0644\u0633\u0631|\u0627\u0644\u0645\u0631\u0648\u0631) (\u0627\u0644\u0645\u0624\u0642\u062a\u0629|\u0644\u0645\u0631\u0629 \u0648\u0627\u062d\u062f\u0629).*")
+            || b.matches("(?s).*one[- ]?time (password|pin).*")
+            || b.matches("(?s).*\\botp\\b.*");
+        if (!otp) return false;
+        return !b.matches("(?s).*(\u062a\u0645 \u062e\u0635\u0645|\u062a\u0645 \u0633\u062d\u0628|\u062a\u0645 \u0634\u0631\u0627\u0621|\u062a\u0645\u062a \u0639\u0645\u0644\u064a\u0629|(has|have) been (charged|debited)|was (charged|debited)).*");
     }
 
     static String norm(String s) {

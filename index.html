@@ -1528,6 +1528,7 @@ function i18nStart(){if(LANG!=='ar')return;document.documentElement.lang='ar';do
 <script>Object.assign(AR,{"Reset": "إعادة ضبط", "Delete entries for everything or for one account, for all time or a period. Export a backup first if you might want them back later.": "امسح العمليات لكل حاجة أو لحساب واحد، لكل الفترة أو لفترة محددة. اعمل نسخة احتياطية الأول لو ممكن تحتاجها بعدين.", "Everything": "كل حاجة", "One account": "حساب واحد", "All time": "كل الفترة", "A period": "فترة محددة", "From": "من", "To": "لحد", "Also erase accounts and settings and start over from the welcome screen": "امسح كمان الحسابات والإعدادات وابدأ من الأول من شاشة الترحيب", "Everything will be erased: entries, accounts, loans, goals and settings.": "كل حاجة هتتمسح: العمليات والحسابات والقروض والأهداف والإعدادات.", "Choose the start and end dates.": "اختار تاريخ البداية والنهاية.", "# entries will be deleted.": "# عملية هتتمسح.", "# entry will be deleted.": "عملية واحدة هتتمسح.", " Its balance goes back to 0.": " ورصيده هيرجع صفر.", "# entries will be deleted. Its balance goes back to 0.": "# عملية هتتمسح، ورصيده هيرجع صفر.", "# entry will be deleted. Its balance goes back to 0.": "عملية واحدة هتتمسح، ورصيده هيرجع صفر.", "Undo the last reset": "تراجع عن آخر إعادة ضبط", "Choose the start and end dates": "اختار تاريخ البداية والنهاية", "The start date is after the end date": "تاريخ البداية بعد تاريخ النهاية", "Nothing to delete": "مفيش حاجة تتمسح", "Tap again to erase everything": "دوس تاني عشان تمسح كل حاجة", "Tap again to delete # entries": "دوس تاني عشان تمسح # عملية", "Tap again to delete # entry": "دوس تاني عشان تمسح عملية واحدة", "# entries deleted": "اتمسح # عملية", "# entry deleted": "اتمسحت عملية واحدة", "Tap again to bring everything back": "دوس تاني عشان ترجّع كل حاجة"})</script>
 <script>Object.assign(AR,{"+ Add another @ account (credit card, overdraft…)":"+ ضيف حساب تاني في @ (كارت ائتمان، حساب على المكشوف…)","That file is not a CheckBook backup.":"الملف ده مش نسخة احتياطية من CheckBook."})</script>
 <script id="i18n-ar-fix">Object.assign(AR,{"Your payslips":"الـ Payslips بتاعتك","Add payslips":"إضافة Payslips","See your payslips or add new ones":"شوف الـ payslips بتاعتك أو ضيف جديد","Payslips added":"الـ Payslips اتضافت","# salary added.":"اتضاف # مرتب.","# salaries added.":"اتضاف # مرتبات.","Add today’s gold price to work it out": "ضيف سعر الدهب النهارده علشان نحسبها", "Bank certificates and time deposits": "شهادات البنوك والودايع", "Bank loans, valU and other installments": "قروض البنوك وvalU والأقساط التانية", "Budget alerts at 80% and when over": "تنبيه الميزانية عند 80% ولما تعدّيها", "Dollars, euros and other savings": "دولارات ويورو ومدخرات تانية", "Grams, karat and today’s price": "الجرامات والعيار وسعر النهارده", "Money from friends, family or a salary advance": "فلوس من صحابك أو العيلة أو سلفة من المرتب", "No gam3ya yet. Add one with the monthly amount, the number of months and your turn.": "مفيش جمعيات لسه. ضيف واحدة بالمبلغ الشهري وعدد الشهور ودورك.", "No goals yet. Add the amount you want to reach and by when — the app works out how much to set aside each month and where to cut.": "مفيش أهداف لسه. اكتب المبلغ اللي عايز توصله وإمتى — والتطبيق يحسب تحوّش كام كل شهر وتقلّل منين.", "No recurring payments yet.": "مفيش مدفوعات متكررة لسه."})</script>
+<script id="i18n-ar-adj">Object.assign(AR,{"Adjust balance":"تعديل الرصيد","Balance adjustment":"تعديل رصيد","Read notifications from these apps:":"اقرا الإشعارات من التطبيقات دي:","Switch an app off if its bank also sends an SMS for the same payment, so it is not recorded twice.":"اقفل التطبيق لو البنك بيبعت SMS كمان عن نفس العملية، علشان ما تتسجلش مرتين.","On, but every app is switched off below, so nothing is read.":"شغّال، بس كل التطبيقات مقفولة تحت، فمفيش حاجة بتتقرا.","One-time-password (OTP) messages are never recorded. Only the bank's own message that the money was taken counts.":"رسايل الـ OTP (كلمة السر لمرة واحدة) عمرها ما بتتسجل. اللي بيتحسب بس رسالة البنك اللي بتقول إن الفلوس اتخصمت.","Entries made from one-time-password messages: #":"عمليات اتعملت من رسايل OTP: #","Remove them":"امسحها","Tap again to remove them":"اضغط تاني علشان تمسحها","# entries removed":"اتمسح # عملية"});</script>
 <!-- mupd:start · M3 Studio in-app updates from GitHub Releases (same block in every app) -->
 <style id="mupd-css">
 #mupd{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;z-index:1990;
@@ -1703,7 +1704,7 @@ const go=()=>scan(document.body);if(document.body)go();document.addEventListener
  <div data-sub="all" data-title="All entries">
  <div class="cbx-chips" id="perChips"></div><div class="cbx-chips" id="accChips"></div><div class="f" style="display:none"><label for="allAccSel">Account</label><select id="allAccSel"></select></div>
  <div class="card">
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px"><h2 id="listTitle" style="margin:0">Latest</h2><button class="ib" id="clearAcc" hidden>Show all</button></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px"><h2 id="listTitle" style="margin:0">Latest</h2><span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button class="ib" id="adjBtn" hidden>Adjust balance</button><button class="ib" id="clearAcc" hidden>Show all</button></span></div>
   <ul class="list" id="homeList"></ul>
   <button class="btn ghost" id="more" hidden style="margin-top:10px">Show more</button>
  </div>
@@ -2011,6 +2012,7 @@ const go=()=>scan(document.body);if(document.body)go();document.addEventListener
   <div id="smsState" style="margin-top:14px"></div>
   <div id="smsScanBox" hidden style="margin-top:14px"><div class="row" style="margin-bottom:8px"><div><label for="scanDays">Add messages already on the phone from</label><select id="scanDays"><option value="7">the last 7 days</option><option value="30" selected>the last 30 days</option><option value="90">the last 3 months</option><option value="365">the last year</option><option value="3650">all messages</option></select></div><div style="align-self:end"><button class="btn ghost" data-sms="scan">Add old messages</button></div></div></div>
   <div id="smsMsg"></div>
+  <div id="otpClean"></div>
   <h2 style="margin-top:18px;font-size:16px">🔔 Bank &amp; wallet app notifications</h2>
   <p class="note" style="margin-top:-6px">Some cards and wallets (Telda, for example) send no SMS, only a notification in their app. Turn this on and the app reads <b>only</b> the notifications of the banks and wallets in your accounts, and records them on the right account. When the same money also comes by SMS, the two are joined into one entry.</p>
   <div id="notifState"></div>
@@ -2192,7 +2194,7 @@ const DEF_EXP=[['food','Food'],['groc','Groceries'],['phone','Phone bill'],['ele
 const DEF_INC=[['salary','Salary'],['gam3ya','Gam3ya payout'],['recv','Received from people'],['bonus','Bonus'],['gift','Gift'],['refund','Refund / cashback'],['loanin','Loan received'],['borrow','Borrowed money'],['repaid','Paid back to me'],['other','Other']];
 const DEF={acc:{credit:{n:'Credit card',limit:0,kind:'credit',hidden:true},cash:{n:'Cash',open:0,kind:'cash'}},tabsOff:[],learn:[],
  stmt:11,due:5,remind:3,sms:{on:false,kw:{},ipAcc:''},payDay:28,rates:{loan:23.5,loanFee:2,loanSrc:'CIB personal loan from 23.5% a year (reducing balance) + 2% admin fee — Banky, checked 26 Oct 2026',card:[[3,3.17],[6,3.08],[12,2.75]],cardFee:0,cardSrc:'CIB credit-card installment plan (IPP) terms: monthly reducing rate 3.17% (3–5 months), 3.08% (6–11), 2.75% (12–60)',checked:'2026-11-28'},rec:[],bud:{},nfy:{home:true,rec:true,sum:true,bud:true,days:2},goals:[],gam:[],loans:[],debts:[],certs:[],gold:{items:[],p24:0,at:''},fxh:[],fxr:{USD:0,EUR:0,GBP:0,SAR:0,AED:0,KWD:0},fxAt:'',charity:{pct:10,acc:'cash'},subs:[{id:'claude',n:'Claude',kw:'claude, anthropic',price:0,fx:true,acc:'credit',cycle:'m'},{id:'netflix',n:'Netflix',kw:'netflix',price:0,fx:true,acc:'credit',cycle:'m'},{id:'spotify',n:'Spotify',kw:'spotify',price:0,fx:true,acc:'credit',cycle:'m'},{id:'gone',n:'Google One',kw:'google one, google storage, google *one',price:0,fx:true,acc:'credit',cycle:'m'}],merch:{},exp:DEF_EXP.map(([id,n])=>({id,n})),inc:DEF_INC.map(([id,n])=>({id,n}))};
-const NOT_SPEND=new Set(['gam3ya','loan','repay','lend','loanin','borrow','repaid']);
+const NOT_SPEND=new Set(['gam3ya','loan','repay','lend','loanin','borrow','repaid','adj']);
 const FEE_CAT={id:'_fee',n:'Installment interest & fees'};
 const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
@@ -2328,7 +2330,7 @@ const accCol=a=>ACOL0[a]||APAL[Math.max(0,Object.keys(S.acc).filter(k=>!ACOL0[k]
 const ACOL=new Proxy({},{get:(o,a)=>typeof a==='string'?accCol(a):undefined});
 function row(t,a){const d=delta(t,a),cls=d<0?'o':d>0?'i':'n',sign=d<0?'−':d>0?'+':'';
  return `<li class="tx" data-tx="${t.id}" style="--c:${ACOL[t.type==='pay'?payCard(t):t.acc]}"><span class="dot cic" aria-hidden="true">${catIco(t)}</span><span class="t">${esc(title(t))}${t.inv&&t.inv.length?' 📎':''}<small>${sub(t,a)}</small></span><span class="amt ${cls}">${sign}${money(t.amt)}</span></li>`}
-const CICO={exp:{food:'🍽️',groc:'🛒',phone:'📱',elec:'💡',gas:'🔥',deliv:'🛵',pharm:'💊',trans:'🚌',apt:'🏢',water:'💧',net:'🌐',hphone:'☎️',sent:'📤',subs:'🔁',charity:'🙏',gam3ya:'🤝',loan:'🏦',repay:'↩️',lend:'🤲',zakat:'🕌',other:'🧾'},inc:{salary:'💼',gam3ya:'🤝',recv:'📥',bonus:'🎉',gift:'🎁',refund:'💸',loanin:'🏦',borrow:'🏦',repaid:'↩️',other:'💰'}};
+const CICO={exp:{food:'🍽️',groc:'🛒',phone:'📱',elec:'💡',gas:'🔥',deliv:'🛵',pharm:'💊',trans:'🚌',apt:'🏢',water:'💧',net:'🌐',hphone:'☎️',sent:'📤',subs:'🔁',charity:'🙏',gam3ya:'🤝',loan:'🏦',repay:'↩️',lend:'🤲',zakat:'🕌',other:'🧾',adj:'⚖️'},inc:{salary:'💼',gam3ya:'🤝',recv:'📥',bonus:'🎉',gift:'🎁',refund:'💸',loanin:'🏦',borrow:'🏦',repaid:'↩️',other:'💰',adj:'⚖️'}};
 function catIco(t){if(t.type==='xfer')return '🔄';if(t.type==='pay')return '💳';if(t.review)return '❓';if(t.sub)return '🔁';
  const m=CICO[t.type];if(m&&m[t.cat])return m[t.cat];return t.type==='inc'?'💰':'🧾'}
 /* entries under a header per day; the header shows the day's net (from full when given, so a cut-off list still shows the whole day) */
@@ -2373,7 +2375,7 @@ function migrate(){tx.forEach(fixPlan);
  for(const t of tx){if(!t.sms||!t.sms.body)continue;const b=norm(t.sms.body);
   if(NOTICE.test(b)&&!/charged|خصم|debited/.test(b)&&t.type==='pay'){drop.add(t);skip.push(t.sms.key);continue}
   const m=b.match(INSTRE);if(m&&!t.plan){drop.add(t);skip.push(t.sms.key);insts.push({p:parseSms(t.sms.body,t.sms.from),ts:t.sms.ts,key:t.sms.key});continue}
-  if(OTPBUY.test(b)&&!t.sms.otp2){t.sms.otp2=true}}
+  if(isOtpMsg(b)&&!t.sms.otp2){t.sms.otp2=true}}
  tx=tx.filter(t=>!drop.has(t));
  for(const t of tx){if(!t.sms||!t.sms.otp2||t.stmtKey)continue;
   const twin=tx.find(x=>x!==t&&!drop.has(x)&&x.acc===t.acc&&x.type===t.type&&baseAmt(x)===baseAmt(t)&&(x.stmtKey||(x.sms&&!x.sms.otp2&&Math.abs(x.sms.ts-t.sms.ts)<=15*60e3)));
@@ -2494,7 +2496,7 @@ function renderHome(){renderBalCheck();
  $('homeCards').innerHTML=(bud?`<div class="card"><h2>Budgets</h2>${bud}</div>`:'')+(all.length?days+`<div class="xmore" style="text-align:center;margin:-2px 0 18px"><button type="button" class="ib" data-go="home-all">See all ›</button></div>`:'<div class="card"><p class="empty" style="margin:0">Nothing here yet. Tap <b>+</b> to record your first expense.</p></div>');
  $('allAccSel').innerHTML='<option value="">All accounts</option>'+accOpts(ACC,homeAcc);
  const list=tx.filter(t=>(!homeAcc||touches(t,homeAcc))&&(!window.__perOk||__perOk(t))).sort(byDate);
- $('listTitle').textContent=homeAcc?accName(homeAcc):'Latest';$('clearAcc').hidden=!homeAcc;
+ $('listTitle').textContent=homeAcc?accName(homeAcc):'Latest';$('clearAcc').hidden=!homeAcc;$('adjBtn').hidden=!homeAcc;
  $('homeList').innerHTML=list.length?grouped(list.slice(0,homeN),homeAcc,list):'<li class="empty" style="display:block;border:0">Nothing here yet. Tap <b>+ Add</b> to record your first expense.</li>';
  $('more').hidden=list.length<=homeN;
  {const hd=document.querySelector('#v-home>.subhead');if(hd)subBal(hd,hd.hidden?null:pageSub)}
@@ -2660,7 +2662,7 @@ function renderAccSet(){const used=a=>tx.some(t=>t.acc===a||t.to===a);
   ${k==='od'?`<div class="row"><div><label for="l-${a}">Overdraft limit</label><input id="l-${a}" type="number" inputmode="decimal" min="0" value="${+A.limit||''}"></div><div></div></div>`:''}
   ${k==='wallet'?`<div class="row"><div><label for="f-${a}">Top-up fee (%)</label><input id="f-${a}" type="number" inputmode="decimal" min="0" step="0.1" value="${+A.loadFee||0}"></div><div><label for="atm-${a}">ATM fee (EGP)</label><input id="atm-${a}" type="number" inputmode="decimal" min="0" step="0.5" value="${atmFeeOf(a)}"></div></div><label class="check" style="margin:-4px 0 10px"><input type="checkbox" id="atmo-${a}"${atmOtherOf(a)?' checked':''}> <span>Only at other banks' ATMs</span></label>`:''}
   ${k==='debit'||k==='od'?`<div class="row"><div><label for="atm-${a}">ATM fee (EGP)</label><input id="atm-${a}" type="number" inputmode="decimal" min="0" step="0.5" value="${atmFeeOf(a)}"></div><div></div></div><label class="check" style="margin:-4px 0 10px"><input type="checkbox" id="atmo-${a}"${atmOtherOf(a)?' checked':''}> <span>Only at other banks' ATMs</span></label>`:''}
-  ${a==='cash'?'':`<button class="ib" data-accrm="${a}" style="color:var(--danger)">${used(a)?'Hide this account':'Remove this account'}</button>`}</div></div>`}).join('')+
+  <button class="ib" data-adj="${a}">Adjust balance</button> ${a==='cash'?'':`<button class="ib" data-accrm="${a}" style="color:var(--danger)">${used(a)?'Hide this account':'Remove this account'}</button>`}</div></div>`}).join('')+
   (Object.keys(S.acc).some(a=>S.acc[a].hidden&&a!=='credit')?`<p class="note">Hidden: ${Object.keys(S.acc).filter(a=>S.acc[a].hidden&&a!=='credit').map(a=>`<button class="ib" data-accshow="${a}">${esc(accName(a))} — show again</button>`).join(' ')}</p>`:'');
  $('sLimit').closest('.row').previousElementSibling.hidden=$('sLimit').closest('.row').hidden=$('sStmt').closest('.row').hidden=!CARDS().length;}
 function naFill(){const b=bankOf($('naBank').value)||BANKS[0],kinds=b[2]==='wallet'?['wallet']:['debit','credit','od'];
@@ -4384,6 +4386,9 @@ function merchantOf(body){
 const NOTICE=/كشف حساب شهر|statement (?:of|for) .{0,40}(?:card|account)|الحد الأدنى للسداد|minimum (?:payment|amount) due/i;
 const INSTRE=/تقسيط مبلغ\s*([\d,]+(?:\.\d+)?)\s*(?:جم|جنيه|egp)?\s*من\s*(.+?)\s*على\s*بطاقت.*?بقسط\s*شهري\s*([\d,]+(?:\.\d+)?)\s*(?:جم|جنيه|egp)?\s*على\s*(\d+)\s*(?:شهر|اشهر|أشهر).*?(?:أول|اول)\s*قسط\s*(?:يوم|في)?\s*(\d{1,2})\/(\d{1,2})\/(\d{4})/i;
 const OTPBUY=/الرقم السري المتغير|كلمة (?:السر|المرور) (?:المؤقتة|لمرة واحدة)|one[- ]?time (?:password|pin)|\botp\b/i;
+/* a message that only carries a one-time password for a purchase is not a payment, so it is never recorded; the bank's own "charged" message is the payment (a message that says the money WAS taken is kept) */
+const OTPDONE=/تم خصم|تم سحب|تم شراء|تمت عملية|(?:has|have) been (?:charged|debited)|was (?:charged|debited)/i;
+const isOtpMsg=b=>OTPBUY.test(b)&&!OTPDONE.test(b);
 const TELDA_SRC='Telda app';
 /* where a message came from: a bank app's notification ("app:<bank>"), or an SMS from a bank's sender name */
 const appBank=from=>from===TELDA_SRC?'telda':/^app:/.test(from||'')?String(from).slice(4):null;
@@ -4403,7 +4408,7 @@ function parseSms(body,from){
  {const m=b.match(INSTRE);if(m)return{inst:true,acc:CARDS().find(a=>kwList(a).some(k=>hasKw(b,k)))||CARDS()[0]||'credit',amt:numv(m[1]),m:m[2].trim(),each:numv(m[3]),months:+m[4],firstDue:`${m[7]}-${pad(+m[6])}-${pad(+m[5])}`}}
  if(/تم رفض|declined|was rejected|لم تتم العملية/i.test(b))return{err:'Declined transaction',ignore:true};
  if(/محتاج كاش|تقدر تحول|بسعر فائدة مخفض|عرض خاص|special offer|apply now|قدم الآن|استمتع ب/i.test(b)&&!/charged|تم خصم|debited|تم سحب|تم سداد/i.test(b))return{err:'Advert',ignore:true};
- const isOtp=OTPBUY.test(b);
+ if(isOtpMsg(b))return{err:'One-time-password message (not counted)',ignore:true,otp:true};
  const inbound=(/(?:إلى|الى)\s*حساب(?:ك|كم)/.test(b)||(/(?:على|علي)\s*حساب(?:ك|كم)/.test(b)&&/تحويل|ايداع|إيداع|اضافة|إضافة|وارد/.test(b)&&!/خصم|سحب|شراء|مشتريات|سداد|معاملة/.test(b)))&&!/من\s*حساب(?:ك|كم)/.test(b);
  const balM=b.match(/الرصيد المتاح\s*(?:egp\s*)?([\d,]+\.\d+)|available balance(?: is)?\s*(?:egp\s*)?([\d,]+\.\d+)|\bbalance\s*:\s*(?:egp\s*)?([\d,]+(?:\.\d+)?)/);
  let acc=null,ip=false;
@@ -4427,9 +4432,9 @@ function parseSms(body,from){
  else type=ATMW.test(b)?'xfer':'exp';
  let to=type==='xfer'?'cash':null,mer2=mer;
  if(inbound){const nm=body.match(/من\s+(.+?)\s+برقم/)||body.match(/حساب(?:ك|كم)\s+(?:لدينا\s+)?من\s+([^\n.،,]+)/);if(nm)mer2=nm[1].trim()}
- if(!isOtp&&type==='exp'){const hay=(mer+' '+b).toLowerCase(),w=bankAccs().find(a=>a!==acc&&kindOf(a)==='wallet'&&S.acc[a].bank!=='instapay'&&((bankOf(S.acc[a].bank)||[])[4]||[]).some(k=>k.length>=4&&new RegExp('(^|[^a-z])'+reEsc(k)+'([^a-z]|$)').test(hay)));if(w){type='xfer';to=w}}
+ if(type==='exp'){const hay=(mer+' '+b).toLowerCase(),w=bankAccs().find(a=>a!==acc&&kindOf(a)==='wallet'&&S.acc[a].bank!=='instapay'&&((bankOf(S.acc[a].bank)||[])[4]||[]).some(k=>k.length>=4&&new RegExp('(^|[^a-z])'+reEsc(k)+'([^a-z]|$)').test(hay)));if(w){type='xfer';to=w}}
  if(kindOf(acc)==='od'&&type==='exp'&&/transfer to\s+another account/i.test(b)){const d=bankAccs().find(a=>a!==acc&&kindOf(a)==='debit'&&S.acc[a].bank===S.acc[acc].bank);if(d){type='xfer';to=d}}
- return{type:isOtp?'exp':type,acc,amt,to,bal:balM&&!isCC(acc)?numv(balM[1]||balM[2]||balM[3]):null,m:isOtp?(b.match(/من\s+(.+?)\s+لبطاقة/)||[])[1]||mer:mer2,ip,otp2:isOtp,ipn:!isOtp&&!inbound&&IPRE.test(b)&&(type==='exp'||type==='xfer')&&!isCC(acc)}}
+ return{type,acc,amt,to,bal:balM&&!isCC(acc)?numv(balM[1]||balM[2]||balM[3]):null,m:mer2,ip,ipn:!inbound&&IPRE.test(b)&&(type==='exp'||type==='xfer')&&!isCC(acc)}}
 function describe(p){if(p.err)return p.err;
  const what={exp:`Expense from ${accName(p.acc)}`,inc:isCC(p.acc)?`Refund on ${accName(p.acc)}`:`Income to ${accName(p.acc)}`,pay:`Credit card payment (from the account whose SMS for it arrives too, otherwise ${accName(defAcc())})`,xfer:p.to==='cash'?`Cash withdrawal: ${accName(p.acc)} → ${accName('cash')}`:kindOf(p.to)==='wallet'?`Top-up: ${accName(p.acc)} → ${accName(p.to)}`:`Transfer: ${accName(p.acc)} → ${accName(p.to)}`}[p.type];
  return `${what}${p.bal!=null?` · balance after: ${egp(p.bal)}`:''} · <b>${egp(p.ipn?p.amt+ipFee(p.amt):p.amt)}</b>${p.ipn?` (${money(p.amt)} + ${money(ipFee(p.amt))} InstaPay fee)`:''}${p.m?` · ${esc(p.m)}`:''}${p.ip?' · InstaPay':''}`}
@@ -4502,7 +4507,6 @@ function ingest0(list){const r={added:0,merged:0,known:0,failed:0};
    /* a Telda app notification already shows the total taken (amount + InstaPay fee), so the fee is not added again; otherwise it never pairs with the bank SMS of the same transfer */
    if(t.sms&&t.sms.app&&(S.acc[t.acc]||{}).bank==='telda'&&p.amt>ipFee(p.amt)){const f=ipFee(r2(p.amt-ipFee(p.amt)));t.ipFee=f;t.amt=p.amt}
    else{t.ipFee=ipFee(p.amt);t.amt=r2(p.amt+t.ipFee)}}
-  if(p.otp2){t.sms.otp2=true;t.note=(t.note||'Online purchase')+' (from the one-time password message)'}
   if(t.type==='exp'&&isCC(t.acc)&&/international limit/i.test(msg.body)&&!subMatch(norm(msg.body)+' '+(p.m||'').toLowerCase())){t.fxFee=FX(t.amt);t.amt=r2(t.amt+t.fxFee)}
   if(t.type==='exp'){const sb=subMatch(norm(msg.body)+' '+(p.m||'').toLowerCase());if(sb){t.sub=sb.id;t.cat='subs';t.review=false;if(!p.m)t.note=sb.n;if(p.est)t.note=sb.n+' (amount in foreign currency — estimated)';if(sb.fx){t.fxFee=FX(t.amt);t.amt=r2(t.amt+t.fxFee)}}}
   const st=tx.find(x=>(x.stmtKey||x.payKey)&&!x.sms&&x.amt===t.amt&&Math.abs(dayDiff(x.date,t.date))<=(x.payKey?10:4)&&(x.type===t.type||(t.type==='exp'&&x.type==='xfer'&&x.acc===t.acc)));
@@ -4516,20 +4520,28 @@ const myBanks=()=>[...new Set(SMS_ACC.map(a=>S.acc[a]&&S.acc[a].bank).filter(Boo
 const appList=()=>myBanks().filter(b=>b[4].length&&b[0]!=='instapay');
 const HAS_NOTIF=!!(window.Android&&typeof Android.notifAccess==='function');
 const notifGranted=()=>{try{return HAS_NOTIF&&Android.notifAccess()==='granted'}catch(e){return false}};
-function pushNotifConfig(){if(HAS_NOTIF&&!PROF)try{Android.notifConfig(!!S.sms.notif);Android.notifApps&&Android.notifApps(JSON.stringify(appList().map(b=>({id:b[0],kw:b[4]}))))}catch(e){}}
+/* which bank / wallet apps' notifications are read: the ones in your accounts, minus the ones you switched off (e.g. a bank that also sends an SMS for the same payment) */
+const appOff=()=>Array.isArray(S.sms.appOff)?S.sms.appOff:[];
+const appsOn=()=>appList().filter(b=>!appOff().includes(b[0]));
+function pushNotifConfig(){if(HAS_NOTIF&&!PROF)try{Android.notifConfig(!!S.sms.notif);Android.notifApps&&Android.notifApps(JSON.stringify(appsOn().map(b=>({id:b[0],kw:b[4]}))))}catch(e){}}
 function renderNotif(){const box=$('notifState');if(!box)return;
- const apps=appList().map(b=>bankName(b[0]));
- if(!HAS_NOTIF){box.innerHTML=`<div class="msg">Reading bank app notifications works in the Android app${apps.length?` (here: ${esc(apps.join(', '))})`:''}. You can still paste a Telda notification in <b>Test a message</b> below — start it with the word Telda.</div>`;return}
- if(!apps.length){box.innerHTML='<div class="msg">Add a bank or wallet account first (Settings → Accounts).</div>';return}
+ const all=appList(),apps=appsOn().map(b=>bankName(b[0])),names=all.map(b=>bankName(b[0]));
+ if(!HAS_NOTIF){box.innerHTML=`<div class="msg">Reading bank app notifications works in the Android app${names.length?` (here: ${esc(names.join(', '))})`:''}. You can still paste a Telda notification in <b>Test a message</b> below — start it with the word Telda.</div>`;return}
+ if(!all.length){box.innerHTML='<div class="msg">Add a bank or wallet account first (Settings → Accounts).</div>';return}
  const g=notifGranted();
- box.innerHTML=S.sms.notif&&g?`<div class="msg"><b>On.</b> New notifications from ${esc(apps.join(', '))} are added automatically.</div>`+'<div class="btns" style="margin-top:10px"><button class="btn ghost" data-sms="notifoff">Turn off</button></div>'
-  :`<div class="msg">${S.sms.notif?'Android notification access was turned off.':'Off.'}</div><div class="btns" style="margin-top:10px"><button class="btn" data-sms="notifon">Turn on app notifications</button></div>${S.sms.notif&&!g?notifHelp:''}`}
+ const pick='<p class="note" style="margin:16px 0 4px"><b>Read notifications from these apps:</b></p>'+all.map(b=>`<label class="check"><input type="checkbox" data-notapp="${esc(b[0])}"${appOff().includes(b[0])?'':' checked'}> <span class="notr">${esc(bankName(b[0]))}</span></label>`).join('')+'<p class="note" style="margin:4px 0 0">Switch an app off if its bank also sends an SMS for the same payment, so it is not recorded twice.</p>';
+ box.innerHTML=(S.sms.notif&&g?(apps.length?`<div class="msg"><b>On.</b> New notifications from ${esc(apps.join(', '))} are added automatically.</div>`:'<div class="msg"><b>On,</b> but every app is switched off below, so nothing is read.</div>')+'<div class="btns" style="margin-top:10px"><button class="btn ghost" data-sms="notifoff">Turn off</button></div>'
+  :`<div class="msg">${S.sms.notif?'Android notification access was turned off.':'Off.'}</div><div class="btns" style="margin-top:10px"><button class="btn" data-sms="notifon">Turn on app notifications</button></div>${S.sms.notif&&!g?notifHelp:''}`)+pick}
 const notifHelp='<div class="msg warn" style="margin-top:10px"><b>Allow notification access:</b><br>1. Tap <b>Turn on</b> — Android opens <b>Notification access</b> (Device &amp; app notifications).<br>2. Choose <b class="notr">CheckBook</b> and switch it on.<br>3. If it is greyed out ("Restricted setting"): tap <b>Open app settings</b> → ⋮ (top right) → <b>Allow restricted settings</b>, then try step 2 again.<br>4. Come back here.<div class="btns" style="margin-top:10px"><button class="btn ghost" data-sms="appsettings">Open app settings</button></div></div>';
+/* one-time-password messages are never recorded; entries an older version made from them can be removed here */
+const otpEntries=()=>tx.filter(t=>t.sms&&t.sms.otp2&&!t.stmtKey&&!t.payKey);
+function renderOtpClean(){const box=$('otpClean');if(!box)return;const n=otpEntries().length;
+ box.innerHTML='<p class="note" style="margin:14px 0 4px">One-time-password (OTP) messages are never recorded. Only the bank\'s own message that the money was taken counts.</p>'+(n?`<div class="msg warn">Entries made from one-time-password messages: <b>${n}</b></div><div class="btns" style="margin-top:10px"><button class="btn ghost" data-sms="otpclean">Remove them</button></div>`:'')}
 function pollSms(){if(PROF||!HAS_SMS||!(S.sms.on||S.sms.notif))return;let l;try{l=JSON.parse(Android.smsTake()||'[]')}catch(e){return}
  if(!Array.isArray(l)||!l.length)return;const r=ingest(l);if(r.added||r.merged)toast(`Added ${r.added+r.merged} from SMS`,false)}
 function saveKw(){SMS_ACC.forEach(a=>S.sms.kw[a]=$('kw-'+a).value.trim());S.sms.ipAcc=$('ipAcc').value;save();pushSmsConfig()}
 function renderLearn(){const L=S.learn||[];$('smsLearn').innerHTML=L.length?`<h2 style="margin-top:18px;font-size:16px">Message formats you taught (${L.length})</h2><ul class="list">${L.map(x=>`<li><span class="t" style="font-size:14px">${x.type==='ignore'?'Ignore':x.type==='inc'?'Money in':'Money out'}${x.type==='ignore'?'':' · '+esc(accName(x.acc))}<small class="notr">${esc(x.sk.split(' ').slice(0,8).join(' '))}…</small></span><button class="ib" data-forget="${x.id}">Forget</button></li>`).join('')}</ul>`:''}
-function renderSms(){renderNotif();renderLearn();
+function renderSms(){renderNotif();renderOtpClean();renderLearn();
  $('kwRows').innerHTML=SMS_ACC.map(a=>`<div class="f"><label for="kw-${a}">${esc(accName(a))}</label><input id="kw-${a}" value="${esc(S.sms.kw[a]||'')}" placeholder="e.g. 1234, 5678, 9012" inputmode="text"></div>`).join('');
  $('ipAcc').innerHTML=accOpts(bankAccs(),ACC.includes(S.sms.ipAcc)?S.sms.ipAcc:defAcc());
  let st;
@@ -4560,7 +4572,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-sms]');if(
  else if(a==='test'){const v=$('smsTest').value.trim();if(!v)return;SMS_ACC.forEach(x=>S.sms.kw[x]=$('kw-'+x).value.trim());S.sms.ipAcc=$('ipAcc').value;const p=parseSms(v,/^\s*telda\b/i.test(v)?TELDA_SRC:($('smsFrom')&&$('smsFrom').value.trim())||'');$('smsTestOut').innerHTML=`<div class="msg${p.err?' warn':''}">${describe(p)}</div>`}
  else if(a==='clearfails'){fails=[];save()}
  else if(a==='notifon'){S.sms.notif=true;save();pushNotifConfig();if(!notifGranted()){Android.notifOpen();renderNotif()}else toast('App notifications on',false)}
- else if(a==='notifoff'){S.sms.notif=false;save();pushNotifConfig();toast('App notifications turned off',false)}});
+ else if(a==='notifoff'){S.sms.notif=false;save();pushNotifConfig();toast('App notifications turned off',false)}
+ else if(a==='otpclean')sure(b,'Tap again to remove them',()=>{const l=otpEntries();l.forEach(t=>skip.push(t.sms.key));tx=tx.filter(t=>!l.includes(t));save();toast(`${l.length} entries removed`,false)})});
+/* switch one bank app's notifications on or off */
+document.addEventListener('change',e=>{const c=e.target.closest&&e.target.closest('[data-notapp]');if(!c)return;const id=c.dataset.notapp,off=new Set(appOff());if(c.checked)off.delete(id);else off.add(id);S.sms.appOff=[...off];save();pushNotifConfig();renderNotif()});
 window.onResumeApp=()=>{pollSms();if(location.hash==='#settings')renderNotif()};setInterval(pollSms,20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pollSms()});
 
 /* ---------- swipe the screen left/right to move between tabs (same as Time Sheet) ---------- */
@@ -4980,6 +4995,37 @@ const psRefresh=()=>{if(location.hash==='#settings-pay')try{psList()}catch(e){}}
 window.addEventListener('hashchange',psRefresh);
 document.addEventListener('click',e=>{if(e.target.closest('[data-payimp]'))setTimeout(psRefresh,0)});
 window.__psList=psList;psRefresh();
+
+/* ---------- balance adjustment (v81): put an account's balance right, and keep it as an entry ----------
+   You type what the bank / card app really shows; the difference is saved as an entry in the category
+   "Balance adjustment" (money in or out). It moves the balance but is not counted as spending or income. */
+const adjNow=a=>r2(isCC(a)?credit(a).used:bal(a));
+function adjCat(kind){let c=S[kind].find(x=>x.id==='adj');if(!c){c={id:'adj',n:'Balance adjustment'};S[kind].push(c)}c.hidden=true;return 'adj'}
+/* what an adjustment to `target` would be: null when nothing to change */
+function adjPlan(a,target){const cur=adjNow(a),diff=r2(target-cur);if(!(Math.abs(diff)>=0.005))return null;
+ const cc=isCC(a),up=cc?diff<0:diff>0;return{cur,target:r2(target),amt:r2(Math.abs(diff)),type:up?'inc':'exp'}}
+function adjMake(a,target){const P=adjPlan(a,target);if(!P||!S.acc[a])return null;
+ const A=isCC(a)?null:anchorOf(a);
+ const t={id:uid(),type:P.type,acc:a,amt:P.amt,date:today,cat:adjCat(P.type),note:`${money(P.cur)} → ${money(P.target)}`,created:Math.max(Date.now(),A?(+A.ts||0)+1:0),adj:1};
+ tx.push(t);save();return t}
+function adjOpen(a){if(!S.acc[a])return;const cc=isCC(a),cur=adjNow(a);
+ const c=sheet(`<h2>${L('Adjust balance','تعديل الرصيد')}</h2>
+ <p class="note" style="margin:-4px 0 10px"><b class="notr">${esc(accName(a))}</b></p>
+ <ul class="cbx-kv"><li><span>${cc?L('Owed in the app now','المستحق في التطبيق دلوقتي'):L('Balance in the app now','الرصيد في التطبيق دلوقتي')}</span><b>${M(cur)}</b></li></ul>
+ <div class="f"><label for="adjIn">${cc?L('What you really owe now','المستحق الفعلي دلوقتي'):L('What the balance really is','الرصيد الفعلي دلوقتي')}</label><input id="adjIn" type="number" inputmode="decimal" step="0.01" placeholder="${esc(String(cur))}"></div>
+ <div class="msg" id="adjOut" hidden></div>
+ <div class="btns"><button type="button" class="btn ghost" data-cbx="no">${L('Cancel','إلغاء')}</button><button type="button" class="btn" data-cbx="ok" disabled>${L('Save adjustment','احفظ التعديل')}</button></div>`);
+ const inp=c.querySelector('#adjIn'),out=c.querySelector('#adjOut'),ok=c.querySelector('[data-cbx=ok]');
+ const show=()=>{const raw=inp.value.trim(),v=raw===''?NaN:+raw;if(!isFinite(v)){out.hidden=true;ok.disabled=true;return}
+  const P=adjPlan(a,v);ok.disabled=!P;out.hidden=false;
+  if(!P){out.textContent=L('This is already the balance in the app.','ده نفس الرصيد اللي في التطبيق.');return}
+  out.innerHTML=L(`An entry <b>Balance adjustment</b> will be added: ${P.type==='inc'?'money in':'money out'} <b>${M(P.amt)}</b>.`,`هتتضاف عملية <b>تعديل رصيد</b>: ${P.type==='inc'?'فلوس داخلة':'فلوس خارجة'} <b>${M(P.amt)}</b>.`)};
+ inp.addEventListener('input',show);inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!ok.disabled)ok.click()});
+ c.querySelector('[data-cbx=no]').onclick=()=>shClose();
+ ok.onclick=()=>{const v=+inp.value;if(!isFinite(v)||inp.value.trim()==='')return;shClose(()=>{const t=adjMake(a,v);if(t)toast(L(`Balance adjusted: ${t.type==='inc'?'+':'−'}${money(t.amt)}`,`اتعدّل الرصيد: ${t.type==='inc'?'+':'−'}${money(t.amt)}`),false)})};
+ setTimeout(()=>{try{inp.focus()}catch(e){}},60)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-adj],#adjBtn');if(!b)return;const a=b.id==='adjBtn'?homeAcc:b.dataset.adj;if(a)adjOpen(a)});
+window.__adj={plan:adjPlan,make:adjMake,open:adjOpen,now:adjNow};
 
 /* first paint */
 if(typeof renderHome==='function'&&location.hash.replace('#','').startsWith('home')||!location.hash)try{chips();insight();sparks();backupBox()}catch(e){}

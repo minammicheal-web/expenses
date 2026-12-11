@@ -30,7 +30,7 @@ public class TeldaListener extends NotificationListenerService {
         } catch (Exception ignored) { }
         try {
             org.json.JSONArray apps = new org.json.JSONArray(SmsReceiver.prefs(c).getString("apps", "[]"));
-            if (apps.length() == 0) apps.put(new org.json.JSONObject().put("id", "telda").put("kw", new org.json.JSONArray().put("telda")));
+            if (apps.length() == 0 && !SmsReceiver.prefs(c).contains("apps")) apps.put(new org.json.JSONObject().put("id", "telda").put("kw", new org.json.JSONArray().put("telda")));
             for (int i = 0; i < apps.length(); i++) {
                 org.json.JSONObject o = apps.getJSONObject(i);
                 org.json.JSONArray kw = o.optJSONArray("kw");
@@ -76,6 +76,7 @@ public class TeldaListener extends NotificationListenerService {
         if ((n.flags & Notification.FLAG_ONGOING_EVENT) != 0) return false;
         String body = text(n).trim();
         if (body.isEmpty() || !body.matches("(?s).*[0-9٠-٩].*")) return false;
+        if (SmsReceiver.isOtp(body)) return false;
         SmsReceiver.add(c, "app:" + bank, body, s.getPostTime());
         if (alert) ReminderWorker.notify(c, 2, "bank-sms", "Bank messages", "Payment recorded from a bank app",
                 "Open CheckBook to see it and pick a category.");

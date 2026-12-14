@@ -5423,5 +5423,91 @@ placeBtns();setCard();
 })();
 </script>
 <!-- mkhelp:end -->
+<!-- m3e:start -->
+<style id="m3e-css">
+/* Material 3 Expressive layer: tonal surfaces, grouped shapes, spring shape-morphing. CSS only: no blur, no canvas. */
+:root{
+ --x-pri:var(--acc,#0d3b8c);--x-on:var(--on-acc,#fff);
+ --x-cont:color-mix(in srgb,var(--x-pri) 16%,var(--card,#fff));
+ --x-ter:#ffdcc7;--x-on-ter:#4a2000;
+ --x-spring:linear(0,.22 6%,.64 14%,.95 23%,1.08 31%,1.09 38%,1.04 50%,.99 64%,1);
+ --x-press:14px;
+}
+.mk-dark,:root[data-theme=dark]{--x-cont:color-mix(in srgb,var(--x-pri) 26%,var(--card,#0f1c33));--x-on:var(--on-acc,#04122b);--x-ter:#5b3310;--x-on-ter:#ffdcc7}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--x-on:var(--on-acc,#04122b);--x-ter:#5b3310;--x-on-ter:#ffdcc7}}
+
+/* surfaces: no outlines, no shadows, big corners */
+body .card:not(#mk-z),body .dcard:not(#mk-z),body .cbx-ins:not(#mk-z){border:0!important;box-shadow:none!important;border-radius:28px!important}
+/* header buttons */
+.mk-appbar .mk-hbtn:not(#mk-z):not(#mk-z){border:0!important;box-shadow:none!important;background:var(--x-cont)!important;color:var(--x-pri)!important;border-radius:50%!important;transition:border-radius .45s var(--x-spring),transform .45s var(--x-spring)}
+.mk-appbar .mk-hbtn.on:not(#mk-z):not(#mk-z),.mk-appbar .mk-hbtn:active:not(#mk-z):not(#mk-z){background:var(--x-pri)!important;color:var(--x-on)!important;border-radius:var(--x-press)!important}
+.mk-title:not(#mk-z){font-weight:800!important;letter-spacing:-.6px!important}
+
+/* hero: the month's number, large and heavy */
+body button.hero:not(#mk-z){border-radius:36px 36px 36px 12px!important;padding:22px 24px!important;box-shadow:none!important}
+body button.hero .hv:not(#mk-z){font-size:52px!important;font-weight:800!important;letter-spacing:-1.5px!important;line-height:1.1!important}
+body button.hero .hs:not(#mk-z){gap:8px!important}
+body button.hero:active{border-radius:14px!important}
+body .cbx-ins:not(#mk-z){background:var(--x-ter)!important;color:var(--x-on-ter)!important;border-radius:12px 28px 28px 28px!important}
+body .cbx-ins:not(#mk-z) *{color:var(--x-on-ter)!important}
+body .cbx-ins .ic:not(#mk-z){background:color-mix(in srgb,var(--x-on-ter) 14%,transparent)!important}
+body .atile:not(#mk-z){border:0!important;box-shadow:none!important;border-radius:28px!important;transition:border-radius .45s var(--x-spring),transform .45s var(--x-spring)}
+body .atile:active{border-radius:var(--x-press)!important;transform:scale(.96)}
+body .dhd:not(#mk-z){font-size:15px!important;font-weight:800!important}
+
+/* grouped list: one shape per row, round at the ends of the group */
+body ul.list.dcard:not(#mk-z){background:transparent!important;padding:0!important;overflow:visible!important}
+body ul.list.dcard>li:not(#mk-z){background:var(--card,#fff)!important;border:0!important;border-radius:8px!important;margin:0 0 3px!important;padding-left:14px!important;padding-right:14px!important}
+body ul.list.dcard>li:first-child:not(#mk-z){border-top-left-radius:28px!important;border-top-right-radius:28px!important}
+body ul.list.dcard>li:last-child:not(#mk-z){border-bottom-left-radius:28px!important;border-bottom-right-radius:28px!important}
+body .dot.cic:not(#mk-z){background:var(--x-cont)!important;color:var(--x-pri)!important;border-radius:0!important;width:44px!important;height:44px!important;
+ clip-path:polygon(50% 0,60% 6%,72% 4%,79% 13%,90% 16%,91% 27%,98% 36%,94% 46%,100% 56%,93% 65%,94% 76%,84% 81%,80% 92%,69% 91%,60% 99%,50% 94%,40% 99%,31% 91%,20% 92%,16% 81%,6% 76%,7% 65%,0 56%,6% 46%,2% 36%,9% 27%,10% 16%,21% 13%,28% 4%,40% 6%)}
+
+/* buttons and chips: pills that square off while pressed, on a spring */
+body .btn:not(#mk-z),body .chip:not(#mk-z),body .ib:not(#mk-z),body .upbox:not(#mk-z){border-radius:999px!important;box-shadow:none!important;transition:border-radius .45s var(--x-spring),transform .45s var(--x-spring),background-color .2s!important}
+body .btn:active:not(#mk-z),body .chip:active:not(#mk-z),body .ib:active:not(#mk-z),body .upbox:active:not(#mk-z){border-radius:var(--x-press)!important;transform:scale(.96)}
+body .chip:not(#mk-z){border:0!important;background:var(--x-cont)!important;color:var(--x-pri)!important}
+body .btn.full:not(.ghost):not(.tonal):not(.line):not(#mk-z){min-height:60px!important;font-size:18px!important}
+
+/* segmented controls: a connected button group */
+body .seg:not(#mk-z):not(#mk-z),body .mkar-seg:not(#mk-z):not(#mk-z){background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;gap:3px!important}
+body .seg>button:not(#mk-z):not(#mk-z),body .mkar-seg>button:not(#mk-z):not(#mk-z){min-height:48px!important;border:0!important;border-radius:8px!important;background:var(--x-cont)!important;color:var(--x-pri)!important;box-shadow:none!important;transition:border-radius .45s var(--x-spring),flex-grow .45s var(--x-spring),background-color .2s!important}
+body .seg>button:first-child:not(#mk-z):not(#mk-z){border-start-start-radius:24px!important;border-end-start-radius:24px!important}
+body .seg>button:last-child:not(#mk-z):not(#mk-z){border-start-end-radius:24px!important;border-end-end-radius:24px!important}
+body .seg>button.on:not(#mk-z):not(#mk-z):not(#mk-z),body .mkar-seg>button.on:not(#mk-z):not(#mk-z):not(#mk-z){background:var(--x-pri)!important;color:var(--x-on)!important;border-radius:24px!important;flex-grow:1.35!important}
+body .seg>button:active:not(#mk-z):not(#mk-z):not(#mk-z){border-radius:12px!important}
+
+/* fields */
+body input:not([type=checkbox]):not([type=radio]):not([type=range]):not(#mk-z),body .msel:not(#mk-z),body .dfield:not(#mk-z),body .mk-fld:not(#mk-z),body textarea:not(#mk-z){border-radius:18px!important}
+
+/* popups */
+.mkx-box,.mkh-box,.mk-ddpop,.mk-pkd,#dlgbox,#pickbox{border-radius:32px!important;border:0!important}
+
+/* floating toolbar: the chosen page opens into a pill with its name, the others are icons */
+body .mk-tabs.mk-dock:not(#mk-z):not(#mk-z):not(#mk-z){height:66px!important;padding:7px!important;gap:2px!important;border:0!important;border-radius:999px!important;background:var(--x-cont)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:0 6px 18px rgba(0,0,0,.18)!important;align-items:center!important}
+body .mk-tabs.mk-dock .mk-dind:not(#mk-z),body .mk-tabs.mk-dock::before,body .mk-tabs.mk-dock::after{display:none!important}
+body .mk-tabs.mk-dock>.mk-tab:not(#mk-z):not(#mk-z):not(#mk-z):not(#mk-z){flex:1 1 0!important;min-width:0!important;width:auto!important;height:52px!important;padding:0!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:0!important;border-radius:999px!important;background:transparent!important;color:var(--x-pri)!important;box-shadow:none!important;transition:flex-grow .5s var(--x-spring),background-color .2s,border-radius .45s var(--x-spring)!important}
+body .mk-tabs.mk-dock>.mk-tab.on:not(#mk-z):not(#mk-z):not(#mk-z):not(#mk-z){flex-grow:2.3!important;background:var(--x-pri)!important;color:var(--x-on)!important;gap:6px!important}
+body .mk-tabs.mk-dock>.mk-tab:active:not(#mk-z):not(#mk-z):not(#mk-z):not(#mk-z){border-radius:var(--x-press)!important}
+body .mk-tabs.mk-dock>.mk-tab .mk-ti:not(#mk-z):not(#mk-z){flex:none!important;background:transparent!important;width:24px!important;height:24px!important;margin:0!important;color:inherit!important;display:grid!important;place-items:center}
+body .mk-tabs.mk-dock>.mk-tab .mk-tl:not(#mk-z):not(#mk-z):not(#mk-z){display:block!important;max-width:0!important;opacity:0!important;overflow:hidden!important;white-space:nowrap;margin:0!important;color:inherit!important;font-size:13px!important;font-weight:700!important;transition:max-width .4s var(--x-spring),opacity .2s!important}
+body .mk-tabs.mk-dock>.mk-tab.on .mk-tl:not(#mk-z):not(#mk-z):not(#mk-z){max-width:76px!important;opacity:1!important}
+
+/* the add button: a rounded square in the main colour that turns round when pressed */
+body .fab:not(#mk-z):not(#mk-z):not(#mk-z):not(#mk-z){background:var(--x-pri)!important;color:var(--x-on)!important;border:0!important;border-radius:22px!important;box-shadow:0 6px 18px rgba(0,0,0,.22)!important;transition:border-radius .45s var(--x-spring),transform .45s var(--x-spring)!important}
+body .fab:active:not(#mk-z):not(#mk-z):not(#mk-z):not(#mk-z){border-radius:50%!important;transform:scale(.92)!important}
+body .fab svg:not(#mk-z){stroke:currentColor!important;color:var(--x-on)!important}
+
+@media (prefers-reduced-motion:reduce){body *{transition-duration:.01ms!important}}
+body .card>button:not(#mk-z),body button.card:not(#mk-z),body .xh:not(#mk-z),body .row.card:not(#mk-z),body .stat:not(#mk-z){box-shadow:none!important;border:0!important;border-radius:24px!important}
+
+/* rows that open a page: one grouped list, round at its two ends */
+body .setbtn:not(#mk-z):not(#mk-z){border:0!important;box-shadow:none!important;border-radius:8px!important;margin-top:0!important;margin-bottom:3px!important;transition:border-radius .45s var(--x-spring),transform .45s var(--x-spring)!important}
+body .setbtn:not(.setbtn + .setbtn):not(#mk-z):not(#mk-z){border-top-left-radius:28px!important;border-top-right-radius:28px!important}
+body .setbtn:not(:has(+ .setbtn)):not(#mk-z):not(#mk-z){border-bottom-left-radius:28px!important;border-bottom-right-radius:28px!important;margin-bottom:12px!important}
+body .setbtn:active:not(#mk-z):not(#mk-z){border-radius:28px!important;transform:scale(.98)}
+body .setbtn .ic:not(#mk-z):not(#mk-z){background:var(--x-cont)!important;border-radius:16px!important;width:44px!important;height:44px!important;display:grid!important;place-items:center}
+</style>
+<!-- m3e:end -->
 </body>
 </html>
